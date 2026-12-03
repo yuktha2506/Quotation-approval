@@ -157,17 +157,20 @@ details ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction:
 .master-group h4 { margin:4px 0 8px; font-size:13px; }
 .drawing-upload-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .group-drop { min-height:120px; }
+.child-locked { display:flex; flex-direction:column; justify-content:center; gap:4px; min-height:120px; padding:16px; border:1px dashed var(--line-strong); border-radius:6px; background:var(--surface-2); color:var(--muted); text-align:center; }
+.child-locked b { color:var(--ink); }
 .group-files { max-height:180px; overflow:auto; margin-top:8px; border:1px solid var(--line); border-radius:4px; }
 .bulk-drop { min-height: 150px; }
 .bulk-drop input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .progress-line { display:flex; align-items:center; gap:10px; margin:12px 0; color:var(--muted); font-size:12px; }
 .progress-line progress { width:160px; accent-color:var(--accent); }
 .bulk-list { max-height:260px; overflow:auto; border:1px solid var(--line); border-radius:4px; }
-.bulk-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 10px; border-bottom:1px solid var(--line); }
+.bulk-row { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:6px; min-width:0; padding:8px 10px; border-bottom:1px solid var(--line); }
 .bulk-row:last-child { border-bottom:0; }
 .bulk-row small { display:block; color:var(--muted); }
-.bulk-row > span:first-child { min-width:0; overflow-wrap:anywhere; }
-.file-actions { display:flex; align-items:center; gap:7px; flex:none; }
+.bulk-file-info { display:block; width:100%; min-width:0; white-space:normal; }
+.bulk-file-name { display:block; max-width:100%; font-weight:600; line-height:1.35; overflow-wrap:anywhere; word-break:normal; }
+.file-actions { display:flex; align-items:center; justify-content:flex-start; gap:7px; flex-wrap:wrap; width:100%; min-width:0; }
 .file-remove { border:0; background:transparent; color:var(--err); cursor:pointer; padding:4px 7px; border-radius:4px; }
 .file-remove:hover { background:var(--err-soft); }
 .mapping { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0; }
@@ -182,4 +185,4 @@ details ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction:
 #basePriceEditor code { font-family: var(--mono); }
 #basePricePanel .export { margin-top: 12px; }
 @media(max-width:760px){.bulk-grid{grid-template-columns:1fr}.drawing-upload-grid{grid-template-columns:1fr}.mapping{grid-template-columns:1fr}#bulkWorkflow .hd{align-items:flex-start}}
-@media(max-width:600px){.header-actions{width:100%;justify-content:space-between}.bulk-row{align-items:flex-start}.file-actions{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:600px){.header-actions{width:100%;justify-content:space-between}.file-actions{flex-wrap:wrap;justify-content:flex-start}}
