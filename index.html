@@ -30,7 +30,8 @@
         <div class="progress-line"><progress id="uploadProgress" max="100" value="0"></progress><span id="uploadSummary">No drawings uploaded</span></div>
       </section>
       <section><h2>2. Upload Item List (Optional)</h2>
-        <label class="drop bulk-drop" id="itemDrop" for="itemFile"><div class="big">Option A · PDFs + Excel list</div><div class="sub">Use Excel when you have a requested part list. Without Excel, the system builds the selectable item list from drawing BOMs (Option B). Supports .xlsx and .csv; legacy .xls must be resaved.</div><span class="btn">Choose Excel / CSV</span><input type="file" id="itemFile" accept=".xlsx,.csv"></label>
+        <label class="drop bulk-drop" id="itemDrop" for="itemFile"><div class="big">Option A · PDFs + Excel list</div><div class="sub">Upload one or more requested-part lists. Without an Excel list, the system builds selectable items from drawing BOMs (Option B). Supports .xlsx and .csv; legacy .xls must be resaved.</div><span class="btn">Choose Excel / CSV files</span><input type="file" id="itemFile" accept=".xlsx,.csv" multiple></label>
+        <div class="progress-line"><progress id="itemUploadProgress" max="100" value="0"></progress><span id="itemUploadSummary">No item lists uploaded</span></div><div id="itemUploadList" class="bulk-list"></div>
         <div id="mappingPanel" hidden></div><div class="export"><button class="btn ghost sm" id="sampleTemplate" type="button">Download sample template</button><button class="btn ghost sm" id="clearItemList" type="button">Use PDF BOMs instead</button><span id="itemSummary" class="note">No item list imported</span></div>
       </section>
     </div>
