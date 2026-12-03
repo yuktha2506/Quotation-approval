@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing Quotation System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%2320262A%27/%3E%3Crect x=%277%27 y=%2711%27 width=%2718%27 height=%273%27 fill=%27%23D35A06%27/%3E%3Crect x=%277%27 y=%2717%27 width=%2711%27 height=%273%27 fill=%27%23D35A06%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="band gut">
+  <div class="inner">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 9h22M9 9v15" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="11.5" y="12" width="10" height="3" fill="var(--accent)"/><rect x="11.5" y="17.5" width="6.5" height="3" fill="var(--accent)"/></svg>
+      Manufacturing Quotation System
+    </div>
+    <div class="tag">Drawing PDFs + optional item list &rarr; consolidated quotation</div>
+  </div>
+</header>
+
+<div class="gut">
+<main class="inner">
+  <section class="card" id="bulkWorkflow">
+    <div class="hd"><h1>Build a consolidated quotation</h1><span class="note">1 Upload drawings · 2 Optional item list · 3 Extract, match and verify · 4 Generate quotation</span></div>
+    <div class="bd bulk-grid">
+      <section><h2>1. Upload Drawing PDFs</h2>
+        <label class="drop bulk-drop" id="bulkDrop" for="bulkFiles"><div class="big">Drop up to 350+ drawing PDFs</div><div class="sub">PDFs stay on this computer and are read one at a time in your browser to limit memory use.</div><span class="btn">Choose PDFs</span><input type="file" id="bulkFiles" accept=".pdf,application/pdf" multiple></label>
+        <div class="progress-line"><progress id="uploadProgress" max="100" value="0"></progress><span id="uploadSummary">No drawings uploaded</span></div>
+        <div id="drawingList" class="bulk-list"></div>
+      </section>
+      <section><h2>2. Upload Item List (Optional)</h2>
+        <label class="drop bulk-drop" id="itemDrop" for="itemFile"><div class="big">Option A · PDFs + Excel list</div><div class="sub">Use Excel when you have a requested part list. Without Excel, the system builds the selectable item list from drawing BOMs (Option B). Supports .xlsx and .csv; legacy .xls must be resaved.</div><span class="btn">Choose Excel / CSV</span><input type="file" id="itemFile" accept=".xlsx,.csv"></label>
+        <div id="mappingPanel" hidden></div><div class="export"><button class="btn ghost sm" id="sampleTemplate" type="button">Download sample template</button><button class="btn ghost sm" id="clearItemList" type="button">Use PDF BOMs instead</button><span id="itemSummary" class="note">No item list imported</span></div>
+      </section>
+    </div>
+    <div class="hd"><div><h2>3. Extract, match and verify parts</h2><span id="workflowMode" class="note">Option B is active when no Excel file is imported.</span></div><div class="export"><input id="matchSearch" placeholder="Search drawing, part number or description"><select id="matchFilter"><option value="all">All statuses</option><option value="matched">Matched</option><option value="not_found">Not found</option><option value="verify">Needs verification</option></select><button class="btn" id="runMatch" type="button">Build parts list from PDFs</button></div></div>
+    <div class="bd"><div class="export list-actions"><button class="btn ghost sm" id="addPart" type="button">Add part manually</button><label class="note">Sort <select id="sortRows"><option value="itemNo">Item number</option><option value="qty">Quantity</option><option value="weight">Weight</option><option value="part">Part number</option></select></label><label class="note">Rows per page <select id="pageSize"><option>50</option><option selected>100</option><option>250</option></select></label><span id="pageInfo" class="note"></span><button class="btn ghost sm" id="prevPage" type="button">Previous</button><button class="btn ghost sm" id="nextPage" type="button">Next</button></div><div id="matchCounts" class="tiles"></div><div class="scroll" id="matchTable"></div></div>
+    <div class="hd"><h2>4. Generate quotation</h2><button class="btn" id="generateQuote" type="button" disabled>Generate Quotation</button></div>
+    <div class="bd"><div id="quotePanel" class="note">PDF BOM parts are selected automatically after extraction. Unselect any line you do not want in the quotation.</div></div>
+  </section>
+
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/exceljs.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/bulk.js"></script>
+</body>
+</html>
