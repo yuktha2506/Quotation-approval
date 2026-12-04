@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manufacturing Quotation System</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%2320262A%27/%3E%3Crect x=%277%27 y=%2711%27 width=%2718%27 height=%273%27 fill=%27%23D35A06%27/%3E%3Crect x=%277%27 y=%2717%27 width=%2711%27 height=%273%27 fill=%27%23D35A06%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?v=20261203-pdfjs-global-fix">
 </head>
 <body>
 <header class="band gut">
@@ -25,12 +25,23 @@
     <div class="bd bulk-grid">
       <section><h2>1. Upload Master and Child Drawing PDFs</h2>
         <p class="note">Upload one master drawing in each group, then add its child / sub-class drawings if available. Child drawings are optional. Add another master group whenever needed. PDFs are read one at a time in your browser.</p>
-        <div id="drawingGroups" class="drawing-groups"></div>
+        <div id="drawingGroups" class="drawing-groups">
+          <div class="master-group">
+            <h3>Master drawing 1</h3>
+            <div class="drawing-upload-grid">
+              <div><h4>Master drawing PDF</h4><label class="drop bulk-drop group-drop" data-drop-role="master" data-group="master-1"><div class="big">Drop master drawing PDF</div><div class="sub">Required to start the quotation.</div><span class="btn">Choose master PDF</span><input type="file" accept=".pdf,application/pdf" data-role="master" data-group="master-1"></label><h4>Master item list (Excel / CSV)</h4><label class="drop bulk-drop group-drop excel-drop" data-item-group="master-1" data-item-role="master"><div class="big">Drop master item list</div><div class="sub">Optional requested parts and quantities for this master drawing. Choose .xlsx or .csv; save older .xls files as .xlsx first.</div><span class="excel-picker-control"><span class="btn">Choose master Excel / CSV</span><input type="file" class="excel-input" accept=".xlsx,.csv" multiple data-item-upload="true" data-item-role="master" data-group="master-1"></span></label></div>
+              <div><h4>Child / sub-class drawings <span class="note">(optional)</span></h4><div class="child-locked" aria-disabled="true"><b>Upload the master drawing first</b><span>Child / sub-class PDFs and Excel lists will be enabled after the master PDF is added.</span></div></div>
+            </div>
+          </div>
+        </div>
         <button class="btn ghost" id="addMasterGroup" type="button">+ Add another master drawing</button>
         <div class="progress-line"><progress id="uploadProgress" max="100" value="0"></progress><span id="uploadSummary">No drawings uploaded</span></div>
       </section>
       <section><h2>2. Upload Item List (Optional)</h2>
-        <label class="drop bulk-drop" id="itemDrop" for="itemFile"><div class="big">Option A · PDFs + Excel list</div><div class="sub">Upload one or more requested-part lists. Without an Excel list, the system builds selectable items from drawing BOMs (Option B). Supports .xlsx and .csv; legacy .xls must be resaved.</div><span class="btn">Choose Excel / CSV files</span><input type="file" id="itemFile" accept=".xlsx,.csv" multiple></label>
+        <p class="note">Choose the upload area below that matches your list. Master and child lists are kept separate for each drawing group.</p>
+        <div id="excelGroupUploads" class="excel-group-uploads">
+          <div class="excel-group-card"><h3>Master drawing 1</h3><div class="excel-group-grid"><div><h4>Master item list (Excel / CSV)</h4><label class="drop bulk-drop group-drop excel-drop" data-item-group="master-1" data-item-role="master"><div class="big">Upload master item list</div><div class="sub">Requested parts for the master drawing. Use .xlsx or .csv.</div><span class="excel-picker-control"><span class="btn">Choose master Excel / CSV</span><input type="file" class="excel-input" accept=".xlsx,.xls,.csv" multiple data-item-upload="true" data-item-role="master" data-group="master-1"></span></label></div><div><h4>Child / sub-class item list</h4><div class="child-locked"><b>Upload the master Excel first</b><span>Child Excel upload becomes available after the master item list is added.</span></div></div></div></div>
+        </div>
         <div class="progress-line"><progress id="itemUploadProgress" max="100" value="0"></progress><span id="itemUploadSummary">No item lists uploaded</span></div><div id="itemUploadList" class="bulk-list"></div>
         <div id="mappingPanel" hidden></div><div class="export"><button class="btn ghost sm" id="sampleTemplate" type="button">Download sample template</button><button class="btn ghost sm" id="clearItemList" type="button">Use PDF BOMs instead</button><span id="itemSummary" class="note">No item list imported</span></div>
       </section>
@@ -50,6 +61,6 @@
 <script src="js/core.js"></script>
 <script src="js/pricing.js"></script>
 <script src="js/theme.js"></script>
-<script src="js/bulk.js"></script>
+<script src="js/bulk.js?v=20261203-excel-units"></script>
 </body>
 </html>
